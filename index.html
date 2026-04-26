@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Tailwind CDN -->
-  <link rel="stylesheet" href="dist/output.css">
+  <link rel="stylesheet" href="./dist/output.css">
+
 </head>
 
 <body class="bg-dark text-white font-sans overflow-x-hidden">
@@ -51,7 +52,7 @@
       </p>
 
       <button onclick="goToPayment()" class="bg-gold text-black px-8 py-3 rounded-full font-semibold">
-        اشتري الآن – 299 AED
+        اشتري الآن – 30.99 $
       </button>
     </div>
 
@@ -106,7 +107,7 @@
       <div class="bg-black border border-white/10 p-8 rounded-2xl text-center">
         <img src="images/bigbox.jpg" class="rounded-xl mb-6">
         <p class="text-gray-400 mb-2">20 كبسولة</p>
-        <p class="text-gold text-2xl font-bold mb-4">199 AED</p>
+        <p class="text-gold text-2xl font-bold mb-4">15 $</p>
         <button onclick="addToCart('AuraMask Capsules – 20',199,'images/bigbox.jpg')"
           class="bg-gold text-black px-6 py-2 rounded-full">
           أضف إلى السلة
@@ -117,7 +118,7 @@
       <div class="bg-black border border-white/10 p-8 rounded-2xl text-center">
         <img src="images/smallbox.jpg" class="rounded-xl mb-6">
         <p class="text-gray-400 mb-2">10 كبسولات</p>
-        <p class="text-gold text-2xl font-bold mb-4">120 AED</p>
+        <p class="text-gold text-2xl font-bold mb-4">11.99 $</p>
         <button onclick="addToCart('AuraMask Capsules – 10',120,'images/smallbox.jpg')"
           class="bg-gold text-black px-6 py-2 rounded-full">
           أضف إلى السلة
@@ -128,7 +129,7 @@
       <div class="bg-black border border-white/10 p-8 rounded-2xl text-center">
         <img src="images/labledcapsule.jpg" class="rounded-xl mb-6">
         <p class="text-gray-400 mb-2">7 كبسولات</p>
-        <p class="text-gold text-2xl font-bold mb-4">100 AED</p>
+        <p class="text-gold text-2xl font-bold mb-4">100 $</p>
         <button onclick="addToCart('AuraMask Capsules – 7',100,'images/labledcapsule.jpg')"
           class="bg-gold text-black px-6 py-2 rounded-full">
           أضف إلى السلة
@@ -156,7 +157,7 @@
 
     <div class="flex justify-between text-lg font-semibold mb-6">
       <span>الإجمالي</span>
-      <span id="cartTotal" class="text-gold">0 AED</span>
+      <span id="cartTotal" class="text-gold">0 $</span>
     </div>
 
     <button onclick="goToPayment()" class="w-full bg-gold text-black py-3 rounded-full font-semibold mb-2">
@@ -219,24 +220,44 @@
           <img src="${item.image}" class="w-14 h-14 rounded-lg object-cover">
           <div class="flex-1">
             <p class="font-semibold">${item.name}</p>
-            <p class="text-gold text-sm">${item.price} AED</p>
+            <p class="text-gold text-sm">${item.price} $</p>
           </div>
         </div>
       `;
     });
 
-    cartTotal.textContent = total + ' AED';
+    cartTotal.textContent = total + ' $';
     cartCount.textContent = cart.length;
   }
 
+  function showLoader() {
+  const loader = document.createElement("div");
+  loader.className = "fixed inset-0 bg-black/70 flex items-center justify-center z-50";
+  loader.innerHTML = `
+    <div class="relative">
+      <div class="animate-spin rounded-full h-16 w-16 border-4 border-gold border-t-transparent"></div>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <p class="text-gold font-bold text-lg">جاري التحميل</p>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(loader);
+}
+
+
   function goToPayment() {
+
+    showLoader();
+
   localStorage.setItem('cart', JSON.stringify(cart));
 
   // Calculate total
   const total = cart.reduce((sum, item) => sum + item.price, 0);
   localStorage.setItem('total', total);
 
-  window.location.href = 'payment.html';
+   setTimeout(() => {
+    window.location.href = 'payment.html';
+  }, 1500);
 }
 
 </script>
